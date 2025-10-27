@@ -189,7 +189,7 @@ async def load_data():
                     schemes_loaded += 1
         
         # Load District Income data
-        district_income_df = pd.read_csv('/tmp/district_income.csv')
+        district_income_df = pd.read_csv('/tmp/district_income.csv', encoding='latin1')
         for _, row in district_income_df.iterrows():
             if pd.notna(row.get('Taluks_Districts')):
                 district_data = DistrictData(
