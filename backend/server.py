@@ -294,12 +294,12 @@ async def economic_impact_analysis(request: EconomicImpactRequest):
         if not schemes:
             return {"error": "No schemes found"}
         
-        total_expenditure = sum(s.get('expenditure', 0) for s in schemes)
-        total_beneficiaries = sum(s.get('beneficiaries', 0) for s in schemes if s.get('beneficiaries'))
+        total_expenditure = sum(s.get('expenditure', 0) or 0 for s in schemes)
+        total_beneficiaries = sum(s.get('beneficiaries', 0) or 0 for s in schemes if s.get('beneficiaries'))
         
         # Get state revenue (from district data)
         districts = await db.districts.find({}, {"_id": 0}).to_list(1000)
-        state_gddp = sum(d.get('gddp', 0) for d in districts)
+        state_gddp = sum(d.get('gddp', 0) or 0 for d in districts if d.get('gddp'))
         
         # Calculate metrics
         fiscal_burden_ratio = (total_expenditure / state_gddp * 100) if state_gddp > 0 else 0
