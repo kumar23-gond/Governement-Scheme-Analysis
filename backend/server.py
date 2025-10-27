@@ -110,7 +110,7 @@ async def load_data():
         schemes_loaded = 0
         
         # Load Budget Allocation data
-        budget_df = pd.read_csv('/tmp/budget_allocation.csv')
+        budget_df = pd.read_csv('/tmp/budget_allocation.csv', encoding='latin1')
         for _, row in budget_df.iterrows():
             if pd.notna(row['Name of Scheme']) and row['Name of Scheme'] != 'Revenue Total':
                 for year_col in ['2016_17  Rupees_in_Lakhs', '2017_18', '2018_19', '2019_20', '2020_21']:
