@@ -428,7 +428,8 @@ async def negative_impact_analysis(request: EconomicImpactRequest):
         for scheme in schemes:
             district = scheme.get('district', 'Unknown')
             if district != 'Unknown':
-                district_expenditure[district] = district_expenditure.get(district, 0) + scheme.get('expenditure', 0)
+                expenditure = scheme.get('expenditure', 0) or 0
+                district_expenditure[district] = district_expenditure.get(district, 0) + expenditure
         
         if district_expenditure:
             expenditures = list(district_expenditure.values())
@@ -437,8 +438,8 @@ async def negative_impact_analysis(request: EconomicImpactRequest):
             disparity_coefficient = 0
         
         # Fund Depletion Indicator
-        total_expenditure = sum(s.get('expenditure', 0) for s in schemes)
-        state_gddp = sum(d.get('gddp', 0) for d in districts)
+        total_expenditure = sum(s.get('expenditure', 0) or 0 for s in schemes)
+        state_gddp = sum(d.get('gddp', 0) or 0 for d in districts if d.get('gddp'))
         fund_depletion_risk = "High" if (total_expenditure / state_gddp * 100 > 10) else "Medium" if (total_expenditure / state_gddp * 100 > 5) else "Low"
         
         # AI insights
