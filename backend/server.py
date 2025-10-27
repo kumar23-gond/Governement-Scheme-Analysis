@@ -133,7 +133,7 @@ async def load_data():
                         schemes_loaded += 1
         
         # Load NSP Scholarship data
-        nsp_df = pd.read_csv('/tmp/nsp_schemes.csv')
+        nsp_df = pd.read_csv('/tmp/nsp_schemes.csv', encoding='latin1')
         for _, row in nsp_df.iterrows():
             if pd.notna(row['District Name']) and row['District Name'] not in ['District Name', 'Total']:
                 district = str(row['District Name'])
