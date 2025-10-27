@@ -159,7 +159,7 @@ async def load_data():
                     schemes_loaded += 1
         
         # Load PMMSY Fisheries data
-        pmmsy_df = pd.read_csv('/tmp/pmmsy.csv')
+        pmmsy_df = pd.read_csv('/tmp/pmmsy.csv', encoding='latin1')
         grouped = pmmsy_df.groupby('District').agg({
             'Count of Name ': 'sum',
             'Sum of Eligible Subsidy': 'sum',
